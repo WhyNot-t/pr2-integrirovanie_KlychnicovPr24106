@@ -1,0 +1,25 @@
+<Window x:Class="Factory.Wpf.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход в систему" Width="450" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Background="White"
+        FontFamily="Segoe UI" FontSize="14" Foreground="#16283C"
+        FocusManager.FocusedElement="{Binding ElementName=LoginInput}">
+    <StackPanel Margin="26">
+        <TextBlock x:Name="Heading" Text="Вход в систему" FontSize="23" FontWeight="SemiBold"
+                   Margin="0,0,0,16"/>
+        <Label Content="Логин приложения" Target="{Binding ElementName=LoginInput}" Padding="0,4,0,3"/>
+        <TextBox x:Name="LoginInput" MinHeight="32" Padding="8,5" MaxLength="120" Margin="0,0,0,6"/>
+        <Label x:Name="PasswordLabel" Content="Пароль приложения" Target="{Binding ElementName=PasswordInput}"
+               Padding="0,4,0,3"/>
+        <PasswordBox x:Name="PasswordInput" MinHeight="32" Padding="8,5" Margin="0,0,0,6"/>
+        <TextBlock x:Name="ErrorLabel" Foreground="#A52722" TextWrapping="Wrap" Visibility="Collapsed"
+                   Margin="0,8,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Отмена" IsCancel="True" Padding="14,6"/>
+            <Button x:Name="Submit" Content="Войти" IsDefault="True" Click="Submit_Click"
+                    Padding="16,6" Margin="10,0,0,0" Background="#0E695F" Foreground="White"
+                    BorderThickness="0"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
